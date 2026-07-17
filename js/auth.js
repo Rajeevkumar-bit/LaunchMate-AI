@@ -20,66 +20,40 @@ export async function login() {
     try {
 
         const result = await signInWithPopup(auth, provider);
-
         const user = result.user;
 
         const userRef = doc(db, "users", user.uid);
-
         const userSnap = await getDoc(userRef);
 
-        // Create the document only once
         if (!userSnap.exists()) {
 
-            await setDoc(doc(db, "users", user.uid), {
-
-    name: user.displayName,
-
-    email: user.email,
-
-    photo: user.photoURL,
-
-    credits: 10,
-
-    premium: false,
-
-    logoUsed: false,
-
-logoUrl: "",
-
-logoPrompt: "",
-
-logoCreatedAt: null,
-
-    lastCreditReset: new Date().toISOString().split("T")[0]
-
-});
+            await setDoc(userRef, {
+                name: user.displayName,
+                email: user.email,
+                photo: user.photoURL,
+                credits: 10,
+                premium: false,
+                logoUsed: false,
+                logoUrl: "",
+                logoPrompt: "",
+                logoCreatedAt: null,
+                lastCreditReset: new Date().toISOString().split("T")[0]
+            });
 
         }
 
-        setTimeout(() => {
+        window.location.href = "/dashboard.html";
 
-    window.location.href = "/dashboard.html";
-
-},500);
-
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error("LOGIN ERROR:", error);
+        console.error("CODE:", error.code);
+        console.error("MESSAGE:", error.message);
 
-        catch (error) {
-
-    console.error("LOGIN ERROR:", error);
-    console.error("CODE:", error.code);
-    console.error("MESSAGE:", error.message);
-
-    alert(
-        "CODE: " + error.code +
-        "\n\nMESSAGE: " + error.message
-    );
-
-}
+        alert(
+            "CODE: " + error.code +
+            "\n\nMESSAGE: " + error.message
+        );
 
     }
 
@@ -102,7 +76,6 @@ onAuthStateChanged(auth, (user) => {
         loginBtn.style.display = "none";
         logoutBtn.style.display = "inline-block";
 
-        // If we're on the login page, go to dashboard
         if (
             window.location.pathname === "/" ||
             window.location.pathname.endsWith("index.html")
