@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LaunchMate AI Chat</title>
+
+<link rel="stylesheet" href="./css/chat.css">
+
+</head>
+
+<body>
+<div class="chatLayout">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="chatSidebar">
+
+        <div class="chatLogo" id="goDashboard">
+
+            🚀 LaunchMate
+
+        </div>
+
+        <button id="newStartup" class="sideBtn active">
+
+            ➕ New Startup
+
+        </button>
+
+        <div id="historySidebar" class="historySidebar">
+
+            <!-- Firestore History -->
+
+        </div>
+
+        <div class="sidebarBottom">
+
+            <button id="upgradeBtn" class="goldBtn">
+
+                ⭐ Upgrade Pro
+
+            </button>
+
+            <button id="dashboardBtn" class="glassBtn">
+    🏠 Dashboard
+</button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="chatMain">
+
+        <header class="chatHeader">
+
+            <div>
+
+                <h1>
+
+                    🚀 LaunchMate AI
+
+                </h1>
+
+                <p>
+
+                    Build startups, logos and websites.
+
+                </p>
+
+            </div>
+
+            <div class="chatCredits">
+
+                <span>
+
+                    AI Credits
+
+                </span>
+
+                <h2 id="credits">
+
+                    10/10
+
+                </h2>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- CHAT -->
+
+        <div id="chatMessages" class="chatMessages"></div>
+        <div id="generatedLogoBox" class="generatedLogoBox">
+
+    <img
+        id="generatedLogo"
+        class="generatedLogo"
+        style="display:none;"
+    >
+
+    <div
+        id="logoLoading"
+        style="display:none;"
+    >
+        🎨 LaunchMate AI is designing your logo...
+    </div>
+
+</div>
+
+
+
+        <!-- INPUT -->
+
+        <div class="chatInputBox">
+
+            <button id="toolBtn" class="iconBtn">
+
+                ✨
+                
+
+            </button>
+            <div id="toolMenu" class="toolMenu">
+
+<button id="generateLogoTool">
+
+🎨 Generate Logo
+
+</button>
+
+<button id="generateWebsite">
+🌐 Generate Website
+</button>
+
+<button id="generatePackaging">
+📦 Packaging
+</button>
+
+<button id="copyStartup">
+📋 Copy Startup
+</button>
+
+<button id="exportPdf">
+📄 Export PDF
+</button>
+
+</div>
+            
+
+            <button id="attachBtn" class="iconBtn">
+
+                📎
+
+            </button>
+
+            <textarea
+
+                id="idea"
+
+                placeholder="Describe your startup idea..."
+
+            ></textarea>
+
+            <button id="generate" class="sendBtn">
+
+                ➜
+
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<div id="logoModal" class="logoModal">
+
+<div class="logoContent">
+
+<h2>🎨 Generate AI Logo</h2>
+
+<input
+id="logoCompany"
+placeholder="Business Name"
+>
+
+<select id="logoStyle">
+
+<option>Modern</option>
+
+<option>Minimal</option>
+
+<option>Luxury</option>
+
+<option>Technology</option>
+
+<option>3D</option>
+
+</select>
+
+<button id="createLogo">
+
+🚀 Generate Logo
+
+</button>
+
+<button id="closeLogo">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+<script type="module" src="./js/chat.js"></script>
+
+</body>
+</html>

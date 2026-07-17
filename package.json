@@ -1,6 +1,10 @@
 {
+  "type": "module",
   "dependencies": {
     "@google/genai": "^2.10.0",
-    "jspdf": "^4.2.1"
+    "axios": "^1.18.1",
+    "firebase": "^12.15.0",
+    "jspdf": "^4.2.1",
+    "openai": "^6.45.0"
   }
 }

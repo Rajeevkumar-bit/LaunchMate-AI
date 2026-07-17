@@ -1,0 +1,25 @@
+.template{
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.template:hover{
+
+transform:translateY(-8px);
+
+border:1px solid #d4af37;
+
+box-shadow:0 20px 60px rgba(212,175,55,.18);
+
+}
+
+.template .quickIcon{
+
+font-size:44px;
+
+margin-bottom:18px;
+
+}

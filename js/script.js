@@ -1,51 +1,115 @@
+import { auth, db } from "../firebase/config.js";
+
+import {
+    doc,
+    getDoc,
+    updateDoc,
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+
 const btn = document.getElementById("generate");
 
+if (btn) {
+
 btn.onclick = async () => {
+
+    const user = auth.currentUser;
+
+    if (!user) {
+
+        alert("Please login first.");
+
+        return;
+
+    }
 
     const idea = document.getElementById("idea").value.trim();
 
     if (!idea) {
-        alert("Enter your business idea.");
+
+        alert("Enter a startup idea.");
+
         return;
+
+    }
+
+    const userRef = doc(db, "users", user.uid);
+
+    const userSnap = await getDoc(userRef);
+
+    const userData = userSnap.data();
+
+    if (!userData.premium && userData.credits <= 0) {
+
+        alert("No credits remaining.");
+
+        return;
+
     }
 
     const output = document.getElementById("output");
 
     output.innerHTML = `
-        <div class="loading">
-            ⏳ AI is creating your startup...
-        </div>
-    `;
+
+<div class="loading">
+
+⏳ Generating Startup...
+
+</div>
+
+`;
 
     try {
 
         const response = await fetch("/api/generate", {
+
             method: "POST",
+
             headers: {
-                "Content-Type": "application/json"
+
+                "Content-Type":"application/json"
+
             },
-            body: JSON.stringify({ idea })
+
+            body: JSON.stringify({
+
+                idea
+
+            })
+
         });
 
         const data = await response.json();
 
-        const aiText = data.text || data.error || "No response.";
+        const aiText = data.text || data.error;
 
         output.innerHTML = `
-            <div class="resultCard">
 
-                <h2>🚀 LaunchMate AI</h2>
+<div class="resultCard">
 
-                <pre>${aiText}</pre>
+<h2>🚀 LaunchMate AI</h2>
 
-                <button id="copyBtn">📋 Copy Result</button>
+<pre>${aiText}</pre>
 
-                <button id="downloadBtn">📄 Download PDF</button>
+<button id="copyBtn">
 
-            </div>
-        `;
+📋 Copy
 
-        document.getElementById("copyBtn").onclick = () => {
+</button>
+
+<button id="pdfBtn">
+
+📄 PDF
+
+</button>
+
+</div>
+
+`;
+
+        document.getElementById("copyBtn").onclick=()=>{
 
             navigator.clipboard.writeText(aiText);
 
@@ -53,38 +117,201 @@ btn.onclick = async () => {
 
         };
 
-        document.getElementById("downloadBtn").onclick = () => {
+        document.getElementById("pdfBtn").onclick=()=>{
 
             const { jsPDF } = window.jspdf;
 
-            const doc = new jsPDF();
+            const pdf=new jsPDF();
 
-            doc.setFontSize(18);
+            pdf.setFontSize(18);
 
-            doc.text("LaunchMate AI", 20, 20);
+            pdf.text("LaunchMate AI",20,20);
 
-            doc.setFontSize(12);
+            pdf.setFontSize(11);
 
-            const lines = doc.splitTextToSize(aiText, 170);
+            const lines=pdf.splitTextToSize(aiText,170);
 
-            doc.text(lines, 20, 35);
+            pdf.text(lines,20,35);
 
-            doc.save("LaunchMate_Result.pdf");
+            pdf.save("LaunchMateAI.pdf");
 
         };
 
-    } catch (err) {
+        //-----------------------------------
+        // Save History
+        //-----------------------------------
 
-        output.innerHTML = `
-            <div class="resultCard">
+        await addDoc(
 
-                <h2>❌ Error</h2>
+            collection(db,"users",user.uid,"history"),
 
-                <p>${err.message}</p>
+            {
 
-            </div>
-        `;
+                title:idea,
+
+                result:aiText,
+
+                createdAt:serverTimestamp()
+
+            }
+
+        );
+
+        //-----------------------------------
+        // Reduce Credits
+        //-----------------------------------
+
+        if(!userData.premium){
+
+            await updateDoc(userRef,{
+
+                credits:userData.credits-1
+
+            });
+
+        }
+
+        alert("Startup Saved!");
+
+        location.reload();
+
+    }
+
+    catch(err){
+
+        console.log(err);
+
+        output.innerHTML=`
+
+<div class="resultCard">
+
+<h2>Error</h2>
+
+<p>${err.message}</p>
+
+</div>
+
+`;
 
     }
 
 };
+
+}
+
+const workspaceBtn = document.getElementById("openWorkspace");
+
+if(workspaceBtn){
+
+workspaceBtn.onclick=()=>{
+
+window.location.href="chat.html";
+
+};
+
+}
+const terminal=document.getElementById("terminalOutput");
+
+if(terminal){
+
+const steps=[
+
+"🤖 Initializing AI...",
+
+"🧠 Understanding startup idea...",
+
+"🏷 Creating startup name...",
+
+"🎨 Designing logo...",
+
+"🌐 Building website...",
+
+"📈 Preparing marketing plan...",
+
+"💰 Revenue model ready...",
+
+"✅ Startup launched successfully."
+
+];
+
+let i=0;
+
+setInterval(()=>{
+
+terminal.innerHTML+="<p>"+steps[i]+"</p>";
+
+terminal.scrollTop=terminal.scrollHeight;
+
+i++;
+
+if(i>=steps.length){
+
+terminal.innerHTML="";
+
+i=0;
+
+}
+
+},1800);
+
+}
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+const loader=document.getElementById("loader");
+
+loader.style.opacity="0";
+
+setTimeout(()=>{
+
+loader.remove();
+
+},700);
+
+},2200);
+
+});
+import { login } from "./auth.js";
+
+document.getElementById("loginBtn").onclick = login;
+
+document.getElementById("googleLogin").onclick = login;
+
+document.getElementById("startBtn").onclick = login;
+const demo=document.getElementById("demoModal");
+
+document.getElementById("watchDemo").onclick=()=>{
+
+demo.style.display="flex";
+
+}
+
+document.getElementById("closeDemo").onclick=()=>{
+
+demo.style.display="none";
+
+}
+document.querySelectorAll(".faqQuestion").forEach(btn=>{
+
+btn.onclick=()=>{
+
+const ans=btn.nextElementSibling;
+
+const open=ans.style.display==="block";
+
+document.querySelectorAll(".faqAnswer").forEach(a=>a.style.display="none");
+
+document.querySelectorAll(".faqQuestion span").forEach(s=>s.innerHTML="+");
+
+if(!open){
+
+ans.style.display="block";
+
+btn.querySelector("span").innerHTML="−";
+
+}
+
+};
+
+});

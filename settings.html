@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>LaunchMate Settings</title>
+
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/dashboard.css">
+<link rel="stylesheet" href="./css/settings.css">
+
+</head>
+
+<body>
+
+<div class="spaceBackground">
+
+<div class="stars"></div>
+
+<div class="planetGlow"></div>
+
+<div class="sunLight"></div>
+
+<div class="particles"></div>
+
+</div>
+
+<div class="dashboardLayout">
+
+<aside class="sidebar">
+
+<div class="brand">
+
+<div class="brandIcon">🚀</div>
+
+<div>
+
+<h2>LaunchMate</h2>
+
+<span>AI Workspace</span>
+
+</div>
+
+</div>
+
+<nav class="sideMenu">
+
+<button id="dashboardBtn" class="menuItem">
+🏠 Dashboard
+</button>
+
+<button id="studioBtn" class="menuItem">
+🤖 AI Studio
+</button>
+
+<button id="projectsBtn" class="menuItem">
+📁 Projects
+</button>
+
+<button class="menuItem active">
+⚙ Settings
+</button>
+
+</nav>
+
+</aside>
+<main class="mainArea">
+
+<h1 class="settingsTitle">
+⚙️ Account Settings
+</h1>
+
+<div class="settingsContainer">
+
+<div class="settingsLeft">
+
+<img
+id="profileImage"
+class="profileLarge"
+src="https://ui-avatars.com/api/?name=User"
+>
+
+<h2 id="profileName">
+Loading...
+</h2>
+
+<p id="profileEmail">
+Loading...
+</p>
+
+<button id="changePhoto" class="goldBtn">
+📸 Change Profile Photo
+</button>
+
+</div>
+
+<div class="settingsRight">
+
+<div class="settingBox">
+
+<h3>Display Name</h3>
+
+<input
+id="nameInput"
+class="settingInput"
+placeholder="Enter your name"
+>
+
+<button
+id="saveName"
+class="saveBtn">
+
+Save Changes
+
+</button>
+
+</div>
+
+<div class="settingBox">
+
+<h3>Password & Security</h3>
+
+<p>
+
+Manage your LaunchMate account.
+
+</p>
+
+<button class="glassBtn">
+
+Reset Password
+
+</button>
+
+</div>
+
+<div class="settingBox danger">
+
+<h3>Logout</h3>
+
+<p>
+
+Sign out from your account.
+
+</p>
+
+<button
+id="logoutBtn"
+class="dangerBtn">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+<script type="module" src="./js/settings.js"></script>
+
+</body>
+
+</html>

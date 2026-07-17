@@ -1,110 +1,114 @@
-import { GoogleGenAI } from "@google/genai";
-
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-});
-
-console.log("API KEY:", process.env.GEMINI_API_KEY);
+import { generateStartup } from "../ai/provider.js";
 
 export default async function handler(req, res) {
+
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method Not Allowed" });
+    return res.status(405).json({
+      error: "Method Not Allowed",
+    });
   }
 
   try {
+
     const { idea } = req.body;
 
     const prompt = `
-You are a professional startup consultant.
+You are a world-class startup consultant.
 
-The business idea is: ${idea}
+The startup idea is:
 
-Return ONLY in the following format.
+${idea}
+
+Generate a COMPLETE startup launch kit.
 
 # 🚀 Business Name
-(Give 5 unique names)
+Give 5 unique business names.
 
 # 💬 Slogans
-(Give 3 slogans)
+Give 5 catchy slogans.
 
 # 🌐 Domain Ideas
-(Give 5 domains)
+Give 10 available-looking domain ideas.
 
 # 🎯 Target Audience
-(List in bullet points)
 
 # 📝 Business Description
-(One short paragraph)
 
-# 💰 Revenue Ideas
-(List in bullet points)
+# 💰 Revenue Model
 
 # 📈 Marketing Plan
-(List 10 practical marketing ideas)
 
 # 🎨 Brand Colors
-(Suggest primary, secondary and accent colors)
+Suggest Primary, Secondary and Accent colors with HEX codes.
 
-# 📱 Social Media Username Ideas
-(Give 5 username ideas)
+# 🎨 Logo Design Brief
+Generate:
+- Logo Style
+- Icon Concept
+- Shape
+- Typography
+- Color Usage
+- Background
+- Design Explanation
+
+# 🖼️ Image Generation Prompt
+Write one professional prompt for a premium startup logo.
+
+# 📱 Social Media Usernames
 
 # 📧 Professional Email
-(Suggest one email format)
 
-Do not write introductions.
-Do not write conclusions.
-Return only the sections above.
+# 🏆 Competitor Ideas
+
+# ⚡ SWOT Analysis
+
+# 💡 Unique Selling Proposition
+
+# 📦 MVP Features
+
+# 📅 30-Day Launch Plan
+
+# 📢 Instagram Bio
+
+# 🐦 Twitter/X Bio
+
+# 💼 LinkedIn Bio
+
+# 📸 10 Instagram Post Ideas
+
+# 📢 Marketing Hashtags
+
+# 🎤 30-Second Elevator Pitch
+
+Return everything in clean Markdown.
 `;
 
-    let response;
-
-for (let i = 0; i < 3; i++) {
-
-    try {
-
-        response = await ai.models.generateContent({
-
-            model: "gemini-2.5-flash-lite",
-
-            contents: prompt,
-
-        });
-
-        break;
-
-    } catch (e) {
-
-        if (i === 2) throw e;
-
-        await new Promise(r => setTimeout(r, 3000));
-
-    }
-
-}
+    const text = await generateStartup(prompt);
 
     res.status(200).json({
-      text: response.text,
+      text
     });
 
   } catch (err) {
 
     console.error(err);
 
-    if (err.status === 503) {
+    let message =
+        "Our AI servers are currently busy.\nPlease try again in a few moments.";
 
-        return res.status(200).json({
-            text: `⚠️ Gemini AI is currently very busy.
+    if (err.status === 429) {
 
-Please wait 10-20 seconds and press Generate again.
-
-Your website is working perfectly.`
-        });
+        message =
+            "Daily AI limit reached.\nPlease try again tomorrow.";
 
     }
 
-    res.status(200).json({
-        text: "❌ Something went wrong. Please try again."
+    res.status(500).json({
+
+        error: message
+
     });
 
 }
+
 }

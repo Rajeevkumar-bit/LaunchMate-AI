@@ -1,73 +1,646 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+    <!DOCTYPE html>
+    <html lang="en">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
 
-<title>LaunchMate AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="css/style.css">
+    <title>LaunchMate AI</title>
 
-</head>
+    <link rel="stylesheet" href="css/style.css">
 
-<body>
+    </head>
 
-<nav>
+    <body>
+        <div id="loader">
 
-<div class="logo">
+    <div class="loaderLogo">
 
-🚀 LaunchMate AI
+    🚀 LaunchMate
+
+    </div>
+
+    <div class="loaderBar">
+
+    <div class="loaderFill"></div>
+
+    </div>
+
+    <p>
+
+    Initializing AI...
+
+    </p>
+
+    </div>
+        <div class="bgGlow glow1"></div>
+    <div class="bgGlow glow2"></div>
+    <div class="bgGlow glow3"></div>
+
+    <div class="gridOverlay"></div>
+
+    <nav class="navbar">
+
+        <div class="navLogo">
+
+            🚀 <span>LaunchMate AI</span>
+
+        </div>
+
+        <div class="navLinks">
+
+<div class="navItem">
+
+<a href="#features">Features</a>
+
+<div class="navPopup">
+
+AI Startup Generator<br>
+Business Planner<br>
+Brand Identity<br>
+Pitch Deck
 
 </div>
 
-<button class="navBtn">
+</div>
 
-Get Started
+<div class="navItem">
+
+<a href="#studio">Studio</a>
+
+<div class="navPopup">
+
+Website Builder<br>
+Live Preview<br>
+Export HTML<br>
+Premium Templates
+
+</div>
+
+</div>
+
+<div class="navItem">
+
+<a href="#pricing">Pricing</a>
+
+<div class="navPopup">
+
+Free Plan<br>
+₹99 Launch Offer<br>
+Unlimited AI<br>
+Unlimited Websites
+
+</div>
+
+</div>
+
+<div class="navItem">
+
+<a href="#faq">FAQ</a>
+
+<div class="navPopup">
+
+Questions<br>
+Support<br>
+Contact<br>
+Community
+
+</div>
+
+</div>
+
+</div>
+
+        <div class="navButtons">
+
+            <button id="loginBtn" class="loginBtn">
+
+<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+
+Continue with Google
 
 </button>
 
-</nav>
+            <button id="googleLogin" class="startBtn">
 
-<section class="hero">
+<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
 
-<h1>
+Start Free
 
-Launch your startup in
-<span>60 Seconds</span>
+</button>
 
-</h1>
+        </div>
+
+    </nav>
+
+    <section class="hero">
+
+    <div class="heroLeft">
+
+    <div class="heroBadge">
+    ✨ AI Powered Startup Builder
+    </div>
+
+    <h1>
+
+    Build Your Startup
+
+    <span>10× Faster</span>
+
+    with AI
+
+    </h1>
+
+    <p>
+
+    Generate your startup idea, branding, logo, website,
+
+    marketing strategy and launch everything from one place.
+
+    </p>
+
+    <div class="landingHeroButtons">
+
+    <button id="startBtn" class="primaryBtn">
+
+    🚀 Start Building
+
+    </button>
+
+    <button id="watchDemo" class="secondaryBtn">
+
+    ▶ Watch Demo
+
+    </button>
+
+    </div>
+
+    </div>
+
+    <div class="heroRight">
+
+    <div class="aiPanel">
+
+    <div class="panelHeader">
+
+    <div class="panelDots">
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+    </div>
+
+    LaunchMate AI
+
+    </div>
+
+    <div class="statusItem">
+
+    <span>🤖 AI Agent</span>
+
+    <div class="progress">
+
+    <div class="bar bar1"></div>
+
+    </div>
+
+    </div>
+
+    <div class="statusItem">
+
+    <span>🌐 Website Generation</span>
+
+    <div class="progress">
+
+    <div class="bar bar2"></div>
+
+    </div>
+
+    </div>
+
+    <div class="statusItem">
+
+    <span>🎨 Logo Design</span>
+
+    <div class="progress">
+
+    <div class="bar bar3"></div>
+
+    </div>
+
+    </div>
+
+    <div class="statusItem">
+
+    <span>📈 Marketing Strategy</span>
+
+    <div class="progress">
+
+    <div class="bar bar4"></div>
+
+    </div>
+
+    </div>
+
+    <div class="activity">
+
+    <h3>
+
+    Recent AI Activity
+
+    </h3>
+
+    <p>✅ Startup Name Created</p>
+
+    <p>✅ Logo Generated</p>
+
+    <p>✅ Domain Available</p>
+
+    <p>⏳ Building Website...</p>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    </section>
+    <section class="liveDemo">
+
+    <div class="demoLeft">
+
+    <div class="miniBadge">
+
+    ⚡ LIVE AI DEMO
+
+    </div>
+
+    <h2>
+
+    Watch LaunchMate
+
+    Build a Startup
+
+    in Real Time
+
+    </h2>
+
+    <p>
+
+    From one idea to a complete business in less than a minute.
+
+    No coding.
+
+    No design skills.
+
+    Just describe your idea.
+
+    </p>
+
+    <div class="ideaBox">
+
+    💡 Coffee Subscription Startup
+
+    </div>
+
+    </div>
+
+    <div class="demoRight">
+
+    <div class="terminal">
+
+    <div class="terminalTop">
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+    AI Engine
+
+    </div>
+
+    <div id="terminalOutput">
+
+    <p>🤖 Initializing AI...</p>
+
+    </div>
+
+    </div>
+
+    </div>
+
+    </section>
+    <section class="pipeline">
+
+        <div class="sectionTitle">
+
+            <h2>
+
+                Everything You Need To Launch
+
+                <span>In One AI Platform</span>
+
+            </h2>
+
+            <p>
+
+                LaunchMate replaces multiple expensive tools with one AI-powered workspace.
+
+            </p>
+
+        </div>
+
+        <div class="pipelineFlow">
+
+            <div class="pipelineCard">
+
+                💡
+
+                <h3>Idea</h3>
+
+                <p>Describe your startup.</p>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="pipelineCard">
+
+                🤖
+
+                <h3>AI Brain</h3>
+
+                <p>AI understands your business.</p>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="pipelineCard">
+
+                🎨
+
+                <h3>Brand</h3>
+
+                <p>Name, Logo & Identity.</p>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="pipelineCard">
+
+                🌐
+
+                <h3>Website</h3>
+
+                <p>Complete website generation.</p>
+
+            </div>
+
+            <div class="line"></div>
+
+            <div class="pipelineCard">
+
+                📈
+
+                <h3>Launch</h3>
+
+                <p>Marketing & Growth Plan.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="whyLaunchMate">
+
+        <div class="whyTitle">
+
+            <h2>
+
+                Why Choose LaunchMate
+
+            </h2>
+
+            <p>
+
+                Replace multiple tools with one intelligent AI platform.
+
+            </p>
+
+        </div>
+
+        <div class="compareGrid">
+
+            <div class="oldWay">
+
+                <h3>❌ Traditional Way</h3>
+
+                <ul>
+
+                    <li>💡 Brainstorm ideas manually</li>
+                    <li>🎨 Hire a logo designer</li>
+                    <li>🌐 Pay for a website</li>
+                    <li>📈 Buy marketing tools</li>
+                    <li>💰 Spend weeks launching</li>
+
+                </ul>
+
+            </div>
+
+            <div class="newWay">
+
+                <h3>🚀 LaunchMate AI</h3>
+
+                <ul>
+
+                    <li>⚡ Startup generated in minutes</li>
+                    <li>🎨 AI creates your branding</li>
+                    <li>🌐 Website built automatically</li>
+                    <li>📈 Marketing strategy included</li>
+                    <li>🚀 Ready to launch instantly</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section id="faq" class="faq">
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faqItem">
+
+<button class="faqQuestion">
+
+What is LaunchMate?
+
+<span>+</span>
+
+</button>
+
+<div class="faqAnswer">
+
+LaunchMate is an AI platform that helps you create your startup idea, branding, website, marketing strategy and more.
+
+</div>
+
+</div>
+
+<div class="faqItem">
+
+<button class="faqQuestion">
+
+Can I use LaunchMate for free?
+
+<span>+</span>
+
+</button>
+
+<div class="faqAnswer">
+
+Yes. Every user receives daily free AI credits.
+
+</div>
+
+</div>
+
+<div class="faqItem">
+
+<button class="faqQuestion">
+
+Will I own my generated website?
+
+<span>+</span>
+
+</button>
+
+<div class="faqAnswer">
+
+Yes. You can export and own your generated files.
+
+</div>
+
+</div>
+
+<div class="faqItem">
+
+<button class="faqQuestion">
+
+Do I need coding knowledge?
+
+<span>+</span>
+
+</button>
+
+<div class="faqAnswer">
+
+No. Everything is generated with AI.
+
+</div>
+
+</div>
+
+</section>
+<footer class="footer">
+
+<div>
+
+<h2>🚀 LaunchMate</h2>
 
 <p>
 
-Generate business names, slogans, domain ideas and branding using AI.
+Build your startup with AI.
 
 </p>
 
-<div class="generator">
+</div>
 
-<input
-type="text"
-id="idea"
-placeholder="Example: Coffee Shop"
-/>
+<div>
 
-<button id="generate">
+<a href="#features">Features</a>
 
-✨ Generate
+<a href="#pricing">Pricing</a>
 
-</button>
+<a href="#faq">FAQ</a>
 
 </div>
 
-</section>
+<div>
 
-<section id="output">
+<p>
 
-</section>
+Made with ❤️ in India
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="js/script.js"></script>
+</p>
 
-</body>
-</html>
+<p>
+
+© 2026 LaunchMate
+
+</p>
+
+</div>
+
+</footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <div id="demoModal" class="demoModal">
+
+<div class="demoBox">
+
+<span id="closeDemo">
+
+✕
+
+</span>
+
+<h2>
+
+LaunchMate Demo
+
+</h2>
+
+<p>
+
+🚀 Startup Generation
+
+<br><br>
+
+🎨 Logo Creation
+
+<br><br>
+
+🌐 Website Builder
+
+<br><br>
+
+📈 Marketing Strategy
+
+<br><br>
+
+Coming Soon...
+
+</p>
+
+</div>
+
+</div>
+
+    <script type="module" src="./js/script.js"></script>
+
+    </body>
+
+    </html>
