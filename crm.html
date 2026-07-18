@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>LaunchMate CRM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/crm.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="bg one"></div>
+<div class="bg two"></div>
+
+<header class="topbar">
+
+<div class="logo">
+
+<div class="logoCircle">
+
+LM
+
+</div>
+
+<div>
+
+<h2>LaunchMate CRM</h2>
+
+<p>Customer Relationship Manager</p>
+
+</div>
+
+</div>
+
+<div class="headerRight">
+
+<div class="credits">
+
+<i data-lucide="users"></i>
+
+<b id="leadCounter">0</b>
+
+Leads
+
+</div>
+
+<img
+id="userPhoto"
+class="avatar"
+src="https://ui-avatars.com/api/?name=User">
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<div>
+
+<h1>
+
+Manage Your Leads
+
+</h1>
+
+<p>
+
+Add customers, edit information,
+track status,
+and manage follow-ups.
+
+</p>
+
+</div>
+
+</section>
+
+<section class="crmContainer">
+
+<div class="glass">
+
+<h2>Add Lead</h2>
+
+<input
+id="leadName"
+type="text"
+placeholder="Full Name">
+
+<input
+id="leadEmail"
+type="email"
+placeholder="Email">
+
+<input
+id="leadPhone"
+type="text"
+placeholder="Phone">
+
+<select id="leadStatus">
+
+<option>New</option>
+
+<option>Contacted</option>
+
+<option>Qualified</option>
+
+<option>Won</option>
+
+<option>Lost</option>
+
+</select>
+
+<button id="addLead">
+
+Add Lead
+
+</button>
+
+</div>
+
+<div class="glass">
+
+<h2>Your Leads</h2>
+
+<div id="leadList">
+
+<p>No Leads Yet</p>
+
+</div>
+
+</div>
+
+</section>
+<section class="stats">
+
+<div class="glass statCard">
+
+<h3>Total Leads</h3>
+
+<h1 id="totalLeads">
+
+0
+
+</h1>
+
+</div>
+
+<div class="glass statCard">
+
+<h3>Qualified</h3>
+
+<h1 id="qualifiedLeads">
+
+0
+
+</h1>
+
+</div>
+
+<div class="glass statCard">
+
+<h3>Won Deals</h3>
+
+<h1 id="wonLeads">
+
+0
+
+</h1>
+
+</div>
+
+<div class="glass statCard">
+
+<h3>Lost</h3>
+
+<h1 id="lostLeads">
+
+0
+
+</h1>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div>
+
+© 2026 LaunchMate AI CRM
+
+</div>
+
+<div>
+
+Powered by Firebase + AI
+
+</div>
+
+</footer>
+
+<script>
+
+lucide.createIcons();
+
+</script>
+
+<script type="module" src="./js/crm.js"></script>
+
+</body>
+
+</html>

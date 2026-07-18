@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>AI Website Builder</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="./css/website.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="blur one"></div>
+<div class="blur two"></div>
+
+<header>
+
+<div class="left">
+
+<div class="logo">
+
+LM
+
+</div>
+
+<div>
+
+<h2>Website Builder</h2>
+
+<p>Create websites using AI</p>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="credits">
+
+<i data-lucide="sparkles"></i>
+
+<b id="creditsValue">
+
+0
+
+</b>
+
+Credits
+
+</div>
+
+<img
+id="userPhoto"
+class="avatar"
+src="https://ui-avatars.com/api/?name=User">
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<h1>
+
+Generate Beautiful Websites
+
+</h1>
+
+<p>
+
+Describe your startup and AI builds
+an entire landing page.
+
+</p>
+
+</section>
+
+<section class="builder">
+
+<div class="glass">
+
+<h2>
+
+Website Details
+
+</h2>
+
+<textarea
+
+id="websiteIdea"
+
+placeholder="Example:
+AI Startup for Students"></textarea>
+
+<select id="websiteStyle">
+
+<option>Modern</option>
+
+<option>Minimal</option>
+
+<option>Startup</option>
+
+<option>Corporate</option>
+
+<option>Dark</option>
+
+</select>
+
+<select id="websiteColor">
+
+<option>Blue</option>
+
+<option>Purple</option>
+
+<option>Green</option>
+
+<option>Black</option>
+
+<option>Orange</option>
+
+</select>
+
+<button id="generateWebsite">
+
+Generate Website
+
+</button>
+
+</div>
+
+<div class="glass">
+
+<h2>
+
+Generated Code
+
+</h2>
+
+<div
+id="loading"
+
+style="display:none">
+
+Generating Website...
+
+</div>
+
+<pre
+id="websiteOutput">
+
+Your HTML will appear here...
+
+</pre>
+
+<div class="buttons">
+
+<button id="copyWebsite">
+
+Copy
+
+</button>
+
+<button id="downloadWebsite">
+
+Download
+
+</button>
+
+<button id="saveWebsite">
+
+Save
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+<section class="previewSection">
+
+<div class="glass">
+
+<h2>Live Preview</h2>
+
+<iframe
+id="websitePreview"
+title="Website Preview">
+</iframe>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div>
+
+© 2026 LaunchMate AI
+
+</div>
+
+<div>
+
+AI Website Builder
+
+</div>
+
+</footer>
+
+<script>
+
+lucide.createIcons();
+
+</script>
+
+<script type="module" src="./js/website.js"></script>
+
+</body>
+
+</html>

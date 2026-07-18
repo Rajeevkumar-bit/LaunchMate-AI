@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LaunchMate AI • Startup Generator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/startup.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+    <div id="toastContainer"></div>
+
+<div class="bg one"></div>
+<div class="bg two"></div>
+
+<header class="topbar">
+
+<div class="logo">
+
+<div class="logoCircle">
+
+LM
+
+</div>
+
+<div>
+
+<h2>LaunchMate AI</h2>
+<p>Startup Generator</p>
+
+</div>
+
+</div>
+
+<div class="headerRight">
+
+<div class="credits">
+
+<i data-lucide="zap"></i>
+
+<b id="creditsValue">0</b>
+
+Credits
+
+</div>
+
+<img
+id="userPhoto"
+class="avatar"
+src="https://ui-avatars.com/api/?name=User&background=7c3aed&color=fff">
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<div class="heroLeft">
+
+<div class="badge">
+
+🚀 AI Startup Generator
+
+</div>
+
+<h1>
+
+Turn Any Idea Into A Complete Startup
+
+</h1>
+
+<p>
+
+Generate business names, branding, logo prompts,
+marketing plans, domains, revenue models,
+pitch ideas and much more using AI.
+
+</p>
+
+</div>
+
+<div class="heroRight">
+
+<div class="glass">
+
+<h3>
+
+Today's Usage
+
+</h3>
+
+<div class="usageCircle">
+
+<span id="todayUsage">
+
+0
+
+</span>
+
+</div>
+
+<p>
+
+Projects generated today
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="generator">
+
+<div class="glass">
+
+<h2>
+
+Describe Your Startup
+
+</h2>
+
+<p>
+
+Example:
+AI Fitness Coach for Busy Professionals
+
+</p>
+
+<textarea
+
+id="startupIdea"
+
+placeholder="Describe your startup idea here..."></textarea>
+
+<div class="options">
+
+<div>
+
+<label>Category</label>
+
+<select id="category">
+
+<option>Technology</option>
+<option>Healthcare</option>
+<option>Education</option>
+<option>Finance</option>
+<option>E-commerce</option>
+<option>Food</option>
+<option>Travel</option>
+<option>Fashion</option>
+<option>Entertainment</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>Creativity</label>
+
+<select id="creativity">
+
+<option>Balanced</option>
+<option>Creative</option>
+<option>Professional</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="buttonRow">
+
+<button id="generateStartup">
+
+<i data-lucide="sparkles"></i>
+
+Generate Startup
+
+</button>
+
+<button id="clearIdea">
+
+<i data-lucide="eraser"></i>
+
+Clear
+
+</button>
+
+</div>
+
+</div>
+
+<div class="glass">
+
+<h2>
+
+Recent Projects
+
+</h2>
+
+<div id="recentProjects">
+
+<div class="empty">
+
+<i data-lucide="folder-open"></i>
+
+<p>
+
+No startup generated yet.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="outputSection">
+
+    <div class="glass outputCard">
+
+        <div class="outputHeader">
+
+            <h2>AI Startup Report</h2>
+
+            <div class="outputActions">
+
+                <button id="copyMarkdown">
+
+                    <i data-lucide="copy"></i>
+                    Copy
+
+                </button>
+
+                <button id="downloadMarkdown">
+
+                    <i data-lucide="download"></i>
+                    Download
+
+                </button>
+
+                <button id="saveProject">
+
+                    <i data-lucide="save"></i>
+                    Save Project
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="loadingBox" class="loadingBox hidden">
+
+            <div class="spinner"></div>
+
+            <h3>LaunchMate AI is generating your startup...</h3>
+
+            <p>Please wait a few seconds.</p>
+
+        </div>
+
+        <div id="resultBox" class="resultBox">
+
+            <div class="placeholder">
+
+                <i data-lucide="sparkles"></i>
+
+                <h3>Your AI report will appear here.</h3>
+
+                <p>
+                    Business Name, Logo Prompt, Marketing Plan,
+                    Revenue Model, SWOT Analysis,
+                    Domain Ideas and much more.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tips">
+
+    <div class="glass">
+
+        <h2>AI Suggestions</h2>
+
+        <div class="tipsGrid">
+
+            <div class="tipCard">
+
+                <i data-lucide="lightbulb"></i>
+
+                <h3>Be Specific</h3>
+
+                <p>
+                    Mention your audience and industry for better AI results.
+                </p>
+
+            </div>
+
+            <div class="tipCard">
+
+                <i data-lucide="target"></i>
+
+                <h3>Choose a Niche</h3>
+
+                <p>
+                    Narrow ideas usually produce stronger business plans.
+                </p>
+
+            </div>
+
+            <div class="tipCard">
+
+                <i data-lucide="rocket"></i>
+
+                <h3>Generate Again</h3>
+
+                <p>
+                    Run multiple generations to compare startup ideas.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <div>
+
+        © 2026 LaunchMate AI
+
+    </div>
+
+    <div>
+
+        Powered by AI • Firebase • Gemini
+
+    </div>
+
+</footer>
+
+<script>
+lucide.createIcons();
+</script>
+
+<script type="module" src="./js/startup.js"></script>
+
+</body>
+</html>

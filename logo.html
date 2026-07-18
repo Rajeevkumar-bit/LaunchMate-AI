@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>LaunchMate AI Logo Generator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/logo.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="blur one"></div>
+<div class="blur two"></div>
+
+<header>
+
+<div class="left">
+
+<div class="logo">
+
+LM
+
+</div>
+
+<div>
+
+<h2>AI Logo Generator</h2>
+
+<p>Create professional logos in seconds</p>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="credits">
+
+<i data-lucide="sparkles"></i>
+
+<b id="creditsValue">0</b>
+
+Credits
+
+</div>
+
+<img
+
+id="userPhoto"
+
+class="avatar"
+
+src="https://ui-avatars.com/api/?name=User">
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<h1>Create Your Startup Logo</h1>
+
+<p>
+
+Generate modern AI-powered logos for your startup.
+
+</p>
+
+</section>
+
+<section class="generator">
+
+<div class="glass">
+
+<h2>Logo Details</h2>
+
+<input
+
+id="logoIdea"
+
+placeholder="Startup Name">
+
+<select id="logoStyle">
+
+<option>Modern</option>
+
+<option>Minimal</option>
+
+<option>3D</option>
+
+<option>Luxury</option>
+
+<option>Technology</option>
+
+<option>Gradient</option>
+
+</select>
+
+<select id="logoColor">
+
+<option>Blue</option>
+
+<option>Purple</option>
+
+<option>Black</option>
+
+<option>Green</option>
+
+<option>Orange</option>
+
+</select>
+
+<button id="generateLogo">
+
+Generate Logo
+
+</button>
+
+</div>
+
+<div class="glass">
+
+<h2>Generated Prompt</h2>
+
+<pre id="promptOutput">
+
+AI prompt will appear here...
+
+</pre>
+
+</div>
+
+</section>
+
+<section class="gallery">
+
+<h2>Your Logos</h2>
+
+<div id="logoGrid">
+
+<div class="empty">
+
+Generate a logo to begin.
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div>
+
+© LaunchMate AI
+
+</div>
+
+<div>
+
+AI Logo Studio
+
+</div>
+
+</footer>
+
+<script>
+
+lucide.createIcons();
+
+</script>
+
+<script type="module" src="./js/logo.js"></script>
+
+</body>
+
+</html>

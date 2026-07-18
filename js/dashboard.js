@@ -1,314 +1,287 @@
-import { auth, db } from "../firebase/config.js";
+// =========================
+// LaunchMate Dashboard
+// =========================
 
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
-
-import {
-    doc,
-    getDoc,
-    collection,
-    getDocs,
-    query,
-    orderBy
-} from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
-
-const welcomeText = document.getElementById("welcomeText");
-
-const profileName = document.getElementById("profileName");
-const profileImage = document.getElementById("profileImage");
-
-const menuName = document.getElementById("menuName");
-const menuEmail = document.getElementById("menuEmail");
-const menuImage = document.getElementById("menuImage");
-
-const projectCount = document.getElementById("projectCount");
-const aiUses = document.getElementById("aiUses");
-
-const logoStatus = document.getElementById("logoStatus");
-
-const historyList = document.getElementById("historyList");
-
-const newStartupBtn =
-document.getElementById("newStartupBtn");
-
-const openStudioBtn =
-document.getElementById("openStudioBtn");
-
-let currentUser = null;
-
-let allChats = [];
-
-onAuthStateChanged(auth, async(user)=>{
-
-if(!user){
-
-window.location.href="/";
-
-return;
-
+// Lucide Icons
+if (window.lucide) {
+    lucide.createIcons();
 }
 
-currentUser=user;
+// -------------------------
+// Navigation
+// -------------------------
 
-await loadDashboard();
+document.querySelectorAll(".navItem").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        document
+            .querySelectorAll(".navItem")
+            .forEach(btn => btn.classList.remove("active"));
+
+        item.classList.add("active");
+
+    });
 
 });
 
-async function loadDashboard(){
+// -------------------------
+// Buttons
+// -------------------------
 
-try{
+document.querySelectorAll("button").forEach(btn => {
 
-const userRef=doc(
+    btn.addEventListener("mouseenter", () => {
 
-db,
+        btn.style.transform = "translateY(-3px)";
 
-"users",
+    });
 
-currentUser.uid
+    btn.addEventListener("mouseleave", () => {
 
-);
+        btn.style.transform = "";
 
-const userSnap=await getDoc(userRef);
-
-if(!userSnap.exists()){
-
-return;
-
-}
-
-const userData=userSnap.data();
-
-if(welcomeText){
-
-welcomeText.innerHTML=
-`👋 Welcome back, ${userData.name}!`;
-
-}
-
-if(profileName){
-
-profileName.innerHTML=userData.name;
-
-}
-
-if(menuName){
-
-menuName.innerHTML=userData.name;
-
-}
-
-if(menuEmail){
-
-menuEmail.innerHTML=userData.email;
-
-}
-
-const photo=userData.photo || currentUser.photoURL;
-
-if(photo){
-
-if(profileImage){
-
-profileImage.src=photo;
-
-}
-
-if(menuImage){
-
-menuImage.src=photo;
-
-}
-
-}
-
-if(logoStatus){
-
-logoStatus.innerHTML=userData.premium
-
-? "🎨 HD Logo : Unlimited (PRO)"
-
-: userData.logoUsed
-
-? "🎨 HD Logo : ❌ Used"
-
-: "🎨 HD Logo : ✅ Available";
-
-}
-
-const snap=await getDocs(
-
-query(
-
-collection(
-
-db,
-
-"users",
-
-currentUser.uid,
-
-"chats"
-
-),
-
-orderBy(
-
-"updatedAt",
-
-"desc"
-
-)
-
-)
-
-);
-
-allChats=[];
-
-snap.forEach(docSnap=>{
-
-allChats.push({
-
-id:docSnap.id,
-
-...docSnap.data()
+    });
 
 });
 
+// -------------------------
+// Fake CRM Counter
+// -------------------------
+
+let leads = 248;
+
+setInterval(() => {
+
+    const cards = document.querySelectorAll(".card h2");
+
+    if (cards.length > 0) {
+
+        leads++;
+
+        cards[0].textContent = leads;
+
+    }
+
+}, 15000);
+
+// -------------------------
+// AI IVR Status
+// -------------------------
+
+const online = document.querySelector(".online");
+
+if (online) {
+
+    const colors = [
+        "#22c55e",
+        "#2563eb",
+        "#7c3aed"
+    ];
+
+    let i = 0;
+
+    setInterval(() => {
+
+        online.style.background = colors[i];
+
+        i++;
+
+        if (i >= colors.length)
+            i = 0;
+
+    }, 2500);
+
+}
+
+// -------------------------
+// Generate Button
+// -------------------------
+
+const generateBtn = document.querySelector(".generateBtn");
+
+const promptBox = document.querySelector("#aiPrompt");
+
+if (generateBtn) {
+
+    generateBtn.addEventListener("click", () => {
+
+        const value = promptBox.value.trim();
+
+        if (value === "") {
+
+            alert("Enter your startup idea first.");
+
+            return;
+
+        }
+
+        generateBtn.innerHTML = "Generating...";
+
+        setTimeout(() => {
+
+            generateBtn.innerHTML = "Generate";
+
+            alert(
+                "AI response will be connected to Gemini/OpenAI in the next step."
+            );
+
+        }, 1800);
+
+    });
+
+}
+
+// -------------------------
+// Project Hover
+// -------------------------
+
+document.querySelectorAll(".project").forEach(project => {
+
+    project.addEventListener("mouseenter", () => {
+
+        project.style.transform = "translateX(8px)";
+
+    });
+
+    project.addEventListener("mouseleave", () => {
+
+        project.style.transform = "";
+
+    });
+
 });
 
-if(projectCount){
+// -------------------------
+// Quick Launch
+// -------------------------
 
-projectCount.innerHTML=
+// -------------------------
+// Quick Launch
+// -------------------------
 
-allChats.length;
+const quickRoutes = {
 
-}
+    Startup: "startup.html",
 
-if(aiUses){
+    Website: "website.html",
 
-aiUses.innerHTML=
+    Logo: "logo.html",
 
-userData.aiUses || 0;
+    "Pitch Deck": "pitchdeck.html",
 
-}
+    Email: "email.html",
 
-renderHistory(allChats);
-
-}catch(err){
-
-console.error(err);
-
-if(historyList){
-
-historyList.innerHTML=`
-
-<div class="resultCard">
-
-Failed to load dashboard.
-
-</div>
-
-`;
-
-}
-
-}
-
-}
-function renderHistory(chats){
-
-if(!historyList)return;
-
-historyList.innerHTML="";
-
-if(chats.length===0){
-
-historyList.innerHTML=`
-
-<div class="resultCard">
-
-No startups yet.
-
-</div>
-
-`;
-
-return;
-
-}
-
-chats.forEach(chat=>{
-
-const date=chat.updatedAt
-
-?chat.updatedAt.toDate().toLocaleString()
-
-:"Just now";
-
-historyList.innerHTML+=`
-
-<div class="resultCard startupCard"
-
-data-id="${chat.id}">
-
-<h3>
-
-${chat.title||"Untitled Startup"}
-
-</h3>
-
-<p style="color:#9ca3af">
-
-${date}
-
-</p>
-
-</div>
-
-`;
-
-});
-
-attachEvents();
-
-}
-
-function attachEvents(){
-
-document.querySelectorAll(".startupCard")
-
-.forEach(card=>{
-
-card.onclick=()=>{
-
-window.location.href=
-
-`chat.html?chat=${card.dataset.id}`;
+    Marketing: "marketing.html"
 
 };
 
+document.querySelectorAll(".quick").forEach(card=>{
+
+card.addEventListener("click",()=>{
+
+const name=card.querySelector("span").innerText.trim();
+
+if(quickRoutes[name]){
+
+window.location.href=quickRoutes[name];
+
+}
+
 });
 
+});
+
+// -------------------------
+// Module Buttons
+// -------------------------
+
+// -------------------------
+// Module Buttons
+// -------------------------
+
+document.querySelectorAll(".module button").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const text=btn.innerText.trim();
+
+switch(text){
+
+case "Open CRM":
+
+window.location.href="crm.html";
+
+break;
+
+case "Configure":
+
+window.location.href="ivr.html";
+
+break;
+
 }
 
-if(newStartupBtn){
+});
 
-newStartupBtn.onclick=()=>{
+});
+// -------------------------
+// Credits Animation
+// -------------------------
 
-window.location.href="chat.html";
+const credits = document.querySelector(".credits b");
 
-};
+// -------------------------
+// Floating Background
+// -------------------------
 
-}
+document.addEventListener("mousemove", e => {
 
-if(openStudioBtn){
+    const glow1 = document.querySelector(".one");
 
-openStudioBtn.onclick=()=>{
+    const glow2 = document.querySelector(".two");
 
-window.location.href="chat.html";
+    if (!glow1 || !glow2) return;
 
-};
+    glow1.style.transform =
+        `translate(${e.clientX/60}px,${e.clientY/60}px)`;
 
-}
+    glow2.style.transform =
+        `translate(${-e.clientX/70}px,${-e.clientY/70}px)`;
+
+});
+
+// -------------------------
+// Welcome Message
+// -------------------------
+
+const hour = new Date().getHours();
+
+let greeting = "Welcome";
+
+if (hour < 12)
+    greeting = "Good Morning";
+
+else if (hour < 17)
+    greeting = "Good Afternoon";
+
+else
+    greeting = "Good Evening";
+
+console.log(greeting + " Rajeev 🚀");
+
+// -------------------------
+// Hero Buttons
+// -------------------------
+
+document.querySelector(".primary")?.addEventListener("click",()=>{
+
+window.location.href="startup.html";
+
+});
+
+document.querySelector(".secondary")?.addEventListener("click",()=>{
+
+window.location.href="startup.html";
+
+});

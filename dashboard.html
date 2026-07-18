@@ -1,584 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LaunchMate AI Dashboard</title>
 
-    <link rel="stylesheet" href="./css/style.css">
-    <link rel="stylesheet" href="./css/dashboard.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LaunchMate AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/dashboard.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
 </head>
 
 <body>
 
-    <div class="spaceBackground">
+<div class="backgroundGlow one"></div>
+<div class="backgroundGlow two"></div>
 
-<div class="stars"></div>
+<header class="topbar">
 
-<div class="planetGlow"></div>
+<div class="logo">
 
-<div class="sunLight"></div>
+<div class="logoCircle">
 
-<div class="particles"></div>
-
-</div>
-
-    <div class="dashboardLayout">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-
-        <div class="brand">
-
-            <div class="brandIcon">🚀</div>
-
-            <div>
-
-                <h2>LaunchMate</h2>
-
-                <span>AI Workspace</span>
-
-            </div>
-
-        </div>
-
-        <nav class="sideMenu">
-
-            <button class="menuItem active">🏠 Dashboard</button>
-
-            <button id="studioBtn" class="menuItem">
-🤖 AI Studio
-</button>
-
-            <button id="projectsBtn" class="menuItem">
-📁 Projects
-</button>
-
-            <button id="templatesBtn" class="menuItem">🧩 Templates</button>
-
-<button id="brandBtn" class="menuItem">🎨 Brand Kit</button>
-
-<button id="domainsBtn" class="menuItem">🌐 Domains</button>
-
-<button id="analyticsBtn" class="menuItem">📊 Analytics</button>
-
-        </nav>
-
-        <div class="sidebarBottom">
-
-            <h3>⭐ Upgrade Pro</h3>
-
-            <p>Unlock unlimited AI credits & premium tools.</p>
-
-            <button class="upgradeSideBtn" id="sidebarUpgradeBtn">
-
-                Upgrade Now →
-
-            </button>
-
-        </div>
-
-    </aside>
-
-    <!-- Main -->
-    <main class="mainArea">
-
-        <!-- Topbar -->
-        <header class="topBar">
-
-            <div class="searchBox">
-
-🔍
-
-<input
-id="dashboardSearch"
-type="text"
-placeholder="Search anything..."
-autocomplete="off"
->
-
-<span>Ctrl /</span>
-
-<div id="searchResults" class="searchResults"></div>
+LM
 
 </div>
 
-            <div class="topActions">
+<div>
 
-                <button id="upgradeBtn" class="upgradeBtn">
+<h2>LaunchMate AI</h2>
 
-                    ⭐ Upgrade Pro
+<p>Business Operating System</p>
 
-                </button>
+</div>
 
-                <div class="profileArea">
+</div>
 
-<button id="profileBtn" class="profileBtn">
+<nav>
+
+<button class="navItem active">
+
+<i data-lucide="layout-dashboard"></i>
+
+<span>Dashboard</span>
+
+</button>
+
+<button class="navItem">
+
+<i data-lucide="users"></i>
+
+<span>CRM</span>
+
+</button>
+
+<button class="navItem">
+
+<i data-lucide="phone-call"></i>
+
+<span>AI IVR</span>
+
+</button>
+
+<button class="navItem">
+
+<i data-lucide="bot"></i>
+
+<span>AI Studio</span>
+
+</button>
+
+<button class="navItem">
+
+<i data-lucide="briefcase"></i>
+
+<span>Projects</span>
+
+</button>
+
+<button class="navItem">
+
+<i data-lucide="chart-column"></i>
+
+<span>Analytics</span>
+
+</button>
+
+</nav>
+
+<div class="topRight">
+
+<div class="credits">
+
+<i data-lucide="zap"></i>
+
+<b>100</b>
+
+Credits
+
+</div>
+
+<button class="iconBtn">
+
+<i data-lucide="bell"></i>
+
+</button>
 
 <img
-id="profileImage"
-src="https://ui-avatars.com/api/?name=User">
-
-<span id="profileName">
-
-Loading...
-
-</span>
-
-</button>
-
-<div id="profileMenu" class="profileMenu">
-
-<div class="profileTop">
-
-<img
-id="menuImage"
-src="https://ui-avatars.com/api/?name=User">
-
-<h3 id="menuName">
-
-Loading...
-
-</h3>
-
-<p id="menuEmail">
-
-Loading...
-
-</p>
+class="avatar"
+src="https://ui-avatars.com/api/?name=Rajeev&background=7c3aed&color=fff">
 
 </div>
 
-<button id="settingsBtn">
+</header>
 
-⚙️ Settings
+<main>
 
-</button>
+<section class="hero">
 
-<button id="logoutBtn">
+<div>
 
-🚪 Logout
+<div class="badge">
 
-</button>
-
-</div>
+AI Powered
 
 </div>
 
-            </div>
+<h1>
 
-        </header>
+Build & Scale Your Startup Faster
 
-
-
-        <section class="heroSection">
-
-<div class="heroCard">
-
-<div class="heroLeft">
-
-<div class="heroBadge">
-🔥 AI Workspace
-</div>
-
-<h1 id="welcomeText">
-Loading...
 </h1>
 
 <p>
-Launch your startup from idea to logo, website,
-branding, marketing and export —
-all from one intelligent workspace.
+
+Manage leads, automate calls, generate websites,
+logos, pitch decks and marketing using AI.
+
 </p>
 
 <div class="heroButtons">
 
-<button id="newStartupBtn" class="goldBtn">
-🚀 New Startup
+<button class="primary">
+
+New Startup
+
 </button>
 
-<button id="openStudioBtn" class="glassBtn">
-🌐 Open Studio
+<button class="secondary">
+
+Open AI Studio
+
 </button>
 
 </div>
 
 </div>
 
-<div class="planet"></div>
+<div class="heroCard">
 
-<div class="orbit"></div>
+<h3>Today's Activity</h3>
 
-<div class="lightBeam"></div>
+<div class="progressCircle">
 
-</div>
-
-<div class="creditCard">
-
-<h2>AI Credits</h2>
-
-<h1 id="credits">
-
-0/10
-
-</h1>
-
-<div class="progressBar">
-
-<div id="creditFill"></div>
+87%
 
 </div>
 
 <p>
 
-Reset in
-
-<span id="resetTimer">
-
-24:00:00
-
-</span>
+Everything is running smoothly.
 
 </p>
 
-<div class="creditStats">
+</div>
 
-<div>
+</section>
 
-<h3 id="projectCount">0</h3>
+<section class="statsGrid">
 
-<span>Projects</span>
+<div class="card">
+
+<div class="cardIcon blue">
+
+<i data-lucide="users"></i>
 
 </div>
 
-<div>
+<h4>Total Leads</h4>
 
-<h3 id="aiUses">0</h3>
+<h2 id="leadCount">0</h2>
 
-<span>AI Uses</span>
+<p>+18 Today</p>
+
+</div>
+
+<div class="card">
+
+<div class="cardIcon green">
+
+<i data-lucide="phone-call"></i>
 
 </div>
 
+<h4>AI Calls</h4>
+
+<h2 id="callCount">0</h2>
+
+<p>52 Answered</p>
+
 </div>
+
+<div class="card">
+
+<div class="cardIcon purple">
+
+<i data-lucide="badge-dollar-sign"></i>
+
+</div>
+
+<h4>Revenue</h4>
+
+<h2 id="revenue">$0</h2>
+
+<p>This Month</p>
+
+</div>
+
+<div class="card">
+
+<div class="cardIcon orange">
+
+<i data-lucide="rocket"></i>
+
+</div>
+
+<h4>Projects</h4>
+
+<h2 id="projectCount">0</h2>
+
+<p>3 Active</p>
 
 </div>
 
 </section>
 
-<section class="quickSection">
+<section class="modules">
 
-    <div class="sectionHeader">
+<div class="module crm">
 
-        <div>
+<div class="moduleHead">
 
-            <span class="sectionMini">
-                ⚡ Workspace
-            </span>
+<h2>
 
-            <h2>
-                Quick Actions
-            </h2>
+CRM Dashboard
 
-        </div>
+</h2>
 
-        <button class="glassMiniBtn">
+<button>
 
-            View All →
+Open CRM
 
-        </button>
+</button>
 
-    </div>
+</div>
 
-    <div class="quickGrid">
+<div class="crmGrid">
 
-        <div class="quickCard startup">
+<div>
 
-            <div class="cardGlow"></div>
+<h5>Qualified Leads</h5>
 
-            <div class="quickIcon">🚀</div>
+<h1>136</h1>
 
-            <h3>Create Startup</h3>
+</div>
 
-            <p>Generate startup ideas using AI.</p>
+<div>
 
-        </div>
+<h5>Won Deals</h5>
 
-        <div class="quickCard logo">
+<h1>38</h1>
 
-            <div class="cardGlow"></div>
+</div>
 
-            <div class="quickIcon">🎨</div>
+<div>
 
-            <h3>Logo Builder</h3>
+<h5>Meetings</h5>
 
-            <p>Create luxury brand logos.</p>
+<h1>12</h1>
 
-        </div>
+</div>
 
-        <div class="quickCard website">
+<div>
 
-            <div class="cardGlow"></div>
+<h5>Follow Ups</h5>
 
-            <div class="quickIcon">🌐</div>
+<h1>22</h1>
 
-            <h3>Website</h3>
+</div>
 
-            <p>Generate complete websites.</p>
+</div>
 
-        </div>
+</div>
 
-        <div class="quickCard marketing">
+<div class="module ivr">
 
-            <div class="cardGlow"></div>
+<div class="moduleHead">
 
-            <div class="quickIcon">📈</div>
+<h2>
 
-            <h3>Marketing</h3>
+AI Voice Agent
 
-            <p>AI marketing campaigns.</p>
+</h2>
 
-        </div>
+<button>
 
-        <div class="quickCard pitch">
+Configure
 
-            <div class="cardGlow"></div>
+</button>
 
-            <div class="quickIcon">📑</div>
+</div>
 
-            <h3>Pitch Deck</h3>
+<div class="ivrStatus">
 
-            <p>Investor ready presentation.</p>
+<div class="online">
 
-        </div>
+● Online
 
-        <div class="quickCard export">
+</div>
 
-            <div class="cardGlow"></div>
+<div class="callStats">
 
-            <div class="quickIcon">📦</div>
+<div>
 
-            <h3>Export</h3>
+<h5>Calls Today</h5>
 
-            <p>Download all startup assets.</p>
+<h1>28</h1>
 
-        </div>
+</div>
 
-    </div>
+<div>
 
-</section>
+<h5>Answered</h5>
 
+<h1>26</h1>
 
-<section class="analyticsSection">
+</div>
 
-    <div class="liveCard">
+<div>
 
-        <div class="sectionMini">
-            🤖 LIVE AI
-        </div>
+<h5>Missed</h5>
 
-        <h2>AI Activity</h2>
+<h1>2</h1>
 
-        <div class="activityList">
+</div>
 
-            <div class="activityItem">
-                <span class="pulseDot"></span>
-                Startup idea generated
-                <small>2 sec ago</small>
-            </div>
+</div>
 
-            <div class="activityItem">
-                <span class="pulseDot"></span>
-                Logo designing...
-                <small>Live</small>
-            </div>
+</div>
 
-            <div class="activityItem">
-                <span class="pulseDot"></span>
-                Website generation
-                <small>68%</small>
-            </div>
-
-            <div class="activityItem">
-                <span class="pulseDot"></span>
-                Domain available
-                <small>✔</small>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="statsPanel">
-
-        <div class="miniStat">
-
-            <h3>154</h3>
-
-            <p>Projects</p>
-
-        </div>
-
-        <div class="miniStat">
-
-            <h3>98%</h3>
-
-            <p>Success Rate</p>
-
-        </div>
-
-        <div class="miniStat">
-
-            <h3>42</h3>
-
-            <p>Templates</p>
-
-        </div>
-
-        <div class="miniStat">
-
-            <h3>18</h3>
-
-            <p>Domains</p>
-
-        </div>
-
-    </div>
+</div>
 
 </section>
 <section class="bottomGrid">
 
-    <!-- AI Assistant -->
+<div class="leftPanel">
 
-    <div class="assistantCard">
+<div class="glassCard">
 
-        <div class="assistantHeader">
+<div class="sectionTitle">
 
-            <div class="assistantAvatar">
+<h2>Recent Projects</h2>
 
-                🤖
-
-            </div>
-
-            <div>
-
-                <h3>
-
-                    LaunchMate AI
-
-                </h3>
-
-                <span>
-
-                    Online • Thinking...
-
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="chatBubble ai">
-
-            I've analyzed your startup idea.
-
-        </div>
-
-        <div class="chatBubble ai">
-
-            Logo generation is 82% complete.
-
-        </div>
-
-        <div class="chatBubble ai">
-
-            Domain is available 🎉
-
-        </div>
-
-        <div class="chatInput">
-
-            <input
-                type="text"
-                placeholder="Ask LaunchMate AI..."
-            >
-
-            <button>
-
-                ➜
-
-            </button>
-
-        </div>
-
-    </div>
-
-    <!-- Notifications -->
-
-    <div class="notifyCard">
-
-        <div class="sectionMini">
-
-            🔔 Notifications
-
-        </div>
-
-        <div class="notifyItem">
-
-            🚀 Startup Created
-
-            <span>Now</span>
-
-        </div>
-
-        <div class="notifyItem">
-
-            🎨 Logo Ready
-
-            <span>2m</span>
-
-        </div>
-
-        <div class="notifyItem">
-
-            🌐 Domain Available
-
-            <span>5m</span>
-
-        </div>
-
-        <div class="notifyItem">
-
-            📄 Pitch Deck Generated
-
-            <span>8m</span>
-
-        </div>
-
-    </div>
-
-</section>
-
-    </main>
+<button>View All</button>
 
 </div>
 
-<!-- KEEP THESE -->
+<div class="project">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div id="recentProjects">
+
+<div class="empty">
+
+No Projects Yet
+
+</div>
+
+</div>
+
+<div>
+
+<h4>Food Delivery Startup</h4>
+
+<p>Generated 15 mins ago</p>
+
+</div>
+
+</div>
+
+<div class="project">
+
+<div class="projectIcon">
+<i data-lucide="palette"></i>
+</div>
+
+<div>
+
+<h4>Logo Generator</h4>
+
+<p>Today</p>
+
+</div>
+
+</div>
+
+<div class="project">
+
+<div class="projectIcon">
+<i data-lucide="globe"></i>
+</div>
+
+<div>
+
+<h4>Website Builder</h4>
+
+<p>Yesterday</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="glassCard">
+
+<div class="sectionTitle">
+
+<h2>AI Assistant</h2>
+
+</div>
+
+<textarea
+id="aiPrompt"
+placeholder="Ask LaunchMate AI anything..."></textarea>
+
+<button class="generateBtn">
+
+Generate
+
+</button>
+
+</div>
+
+</div>
+
+<div class="rightPanel">
+
+<div class="glassCard">
+
+<div class="sectionTitle">
+
+<h2>Analytics</h2>
+
+</div>
+
+<div class="analyticsGrid">
+
+<div class="analyticsItem">
+
+<span>Visitors</span>
+
+<h2>12.4K</h2>
+
+</div>
+
+<div class="analyticsItem">
+
+<span>Conversions</span>
+
+<h2>1,280</h2>
+
+</div>
+
+<div class="analyticsItem">
+
+<span>Emails</span>
+
+<h2>386</h2>
+
+</div>
+
+<div class="analyticsItem">
+
+<span>Campaigns</span>
+
+<h2>19</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="glassCard">
+
+<div class="sectionTitle">
+
+<h2>Quick Launch</h2>
+
+</div>
+
+<div class="quickGrid">
+
+<button class="quick">
+
+<i data-lucide="rocket"></i>
+
+<span>Startup</span>
+
+</button>
+
+<button class="quick">
+
+<i data-lucide="globe"></i>
+
+<span>Website</span>
+
+</button>
+
+<button class="quick">
+
+<i data-lucide="palette"></i>
+
+<span>Logo</span>
+
+</button>
+
+<button class="quick">
+
+<i data-lucide="presentation"></i>
+
+<span>Pitch Deck</span>
+
+</button>
+
+<button class="quick">
+
+<i data-lucide="mail"></i>
+
+<span>Email</span>
+
+</button>
+
+<button class="quick">
+
+<i data-lucide="megaphone"></i>
+
+<span>Marketing</span>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div>
+
+© 2026 LaunchMate AI
+
+</div>
+
+<div>
+
+Built with AI ❤️
+
+</div>
+
+</footer>
+
+</main>
+
+<script>
+
+lucide.createIcons();
+
+</script>
 
 <script type="module" src="./js/dashboard.js"></script>
-
-<script type="module" src="./js/credits.js"></script>
-
-<script type="module" src="./js/history.js"></script>
-
-<script type="module" src="./js/sidebar.js"></script>
-
-<script type="module" src="./js/profile.js"></script>
-
-<script type="module" src="./js/search.js"></script>
-   
+<script type="module" src="./js/dashboard-data.js"></script>
 </body>
 
 </html>

@@ -10,78 +10,122 @@ export default async function handler(req, res) {
 
   try {
 
-    const { idea } = req.body;
+    const {
+idea,
+type="startup",
+style="Modern",
+color="Blue",
+creativity="Balanced"
+}=req.body;
 
-    const prompt = `
-You are a world-class startup consultant.
+  let prompt="";
 
-The startup idea is:
+switch(type){
+
+case "startup":
+
+prompt=`
+
+You are an expert startup consultant.
+
+Generate a COMPLETE startup report.
+
+Idea:
+${idea}
+
+Include:
+
+1. Startup Name
+2. Tagline
+3. Business Description
+4. Target Audience
+5. Problem Solved
+6. Solution
+7. Revenue Model
+8. Marketing Strategy
+9. Competitor Analysis
+10. SWOT Analysis
+11. MVP Features
+12. Pricing
+13. Growth Plan
+14. Investor Pitch
+15. Social Media Ideas
+16. Logo Concept
+17. Brand Colors
+
+Format beautifully using Markdown.
+
+`;
+
+break;
+
+case "website":
+
+prompt=`
+
+You are a professional frontend developer.
+
+Generate ONE COMPLETE HTML FILE.
+
+Requirements:
+
+Startup:
 
 ${idea}
 
-Generate a COMPLETE startup launch kit.
+Theme:
 
-# 🚀 Business Name
-Give 5 unique business names.
+${style}
 
-# 💬 Slogans
-Give 5 catchy slogans.
+Primary Color:
 
-# 🌐 Domain Ideas
-Give 10 available-looking domain ideas.
+${color}
 
-# 🎯 Target Audience
+Requirements:
 
-# 📝 Business Description
+• Modern Landing Page
 
-# 💰 Revenue Model
+• Responsive
 
-# 📈 Marketing Plan
+• Hero Section
 
-# 🎨 Brand Colors
-Suggest Primary, Secondary and Accent colors with HEX codes.
+• Features
 
-# 🎨 Logo Design Brief
-Generate:
-- Logo Style
-- Icon Concept
-- Shape
-- Typography
-- Color Usage
-- Background
-- Design Explanation
+• Pricing
 
-# 🖼️ Image Generation Prompt
-Write one professional prompt for a premium startup logo.
+• Testimonials
 
-# 📱 Social Media Usernames
+• CTA
 
-# 📧 Professional Email
+• Footer
 
-# 🏆 Competitor Ideas
+Rules:
 
-# ⚡ SWOT Analysis
+Return ONLY HTML.
 
-# 💡 Unique Selling Proposition
+Do not explain anything.
 
-# 📦 MVP Features
+Include internal CSS.
 
-# 📅 30-Day Launch Plan
+No Markdown.
 
-# 📢 Instagram Bio
+No \`\`\`.
 
-# 🐦 Twitter/X Bio
-
-# 💼 LinkedIn Bio
-
-# 📸 10 Instagram Post Ideas
-
-# 📢 Marketing Hashtags
-
-# 🎤 30-Second Elevator Pitch
-
-Return everything in clean Markdown.
 `;
+
+break;
+
+default:
+
+prompt=`
+
+Generate a startup idea for:
+
+${idea}
+
+`;
+
+}
 
     const text = await generateStartup(prompt);
 

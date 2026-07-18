@@ -27,18 +27,55 @@ export async function login() {
 
         if (!userSnap.exists()) {
 
-            await setDoc(userRef, {
-                name: user.displayName,
-                email: user.email,
-                photo: user.photoURL,
-                credits: 10,
-                premium: false,
-                logoUsed: false,
-                logoUrl: "",
-                logoPrompt: "",
-                logoCreatedAt: null,
-                lastCreditReset: new Date().toISOString().split("T")[0]
-            });
+            await setDoc(userRef,{
+
+uid:user.uid,
+
+name:user.displayName,
+
+email:user.email,
+
+photo:user.photoURL,
+
+premium:false,
+
+plan:"FREE",
+
+credits:25,
+
+createdAt:Date.now(),
+
+stats:{
+
+projects:0,
+
+logos:0,
+
+websites:0,
+
+pitchDecks:0,
+
+emails:0,
+
+calls:0,
+
+leads:0,
+
+revenue:0
+
+},
+
+settings:{
+
+theme:"dark",
+
+notifications:true,
+
+language:"en"
+
+}
+
+});
 
         }
 

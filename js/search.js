@@ -1,8 +1,11 @@
-const dashboardSearch=document.getElementById("dashboardSearch");
+const dashboardSearch = document.getElementById("dashboardSearch");
+const searchResults = document.getElementById("searchResults");
 
-const searchResults=document.getElementById("searchResults");
+if (dashboardSearch && searchResults) {
 
-if(!dashboardSearch||!searchResults)return;
+    // KEEP ALL YOUR EXISTING SEARCH CODE HERE
+
+}
 
 const dashboardItems=[
 
