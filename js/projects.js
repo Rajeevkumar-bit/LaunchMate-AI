@@ -1,277 +1,312 @@
+// ======================================
+// Firebase Imports
+// ======================================
+
 import { auth, db } from "../firebase/config.js";
 
 import {
-    onAuthStateChanged
+onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-auth.js";
 
 import {
-    collection,
-    getDocs,
-    doc,
-    deleteDoc,
-    updateDoc,
-    query,
-    orderBy
+
+collection,
+
+addDoc,
+
+query,
+
+where,
+
+orderBy,
+
+onSnapshot,
+
+serverTimestamp,
+
+doc,
+
+updateDoc,
+
+deleteDoc
+
 } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
-const list = document.getElementById("projectList");
-const search = document.getElementById("searchProject");
-const backBtn = document.getElementById("backBtn");
+// ======================================
+// DOM Elements
+// ======================================
 
-let projects = [];
+const modal=document.getElementById("projectModal");
 
-if(backBtn){
+const newProjectBtn=document.getElementById("newProjectBtn");
 
-    backBtn.onclick=()=>{
+const cancelProject=document.getElementById("cancelProject");
 
-        window.location.href="dashboard.html";
+const createProject=document.getElementById("createProject");
 
-    };
+const projectList=document.getElementById("projectList");
+
+const searchProject=document.getElementById("searchProject");
+
+const projectName=document.getElementById("projectName");
+
+const projectCategory=document.getElementById("projectCategory");
+
+const projectDescription=document.getElementById("projectDescription");
+
+const totalProjects=document.getElementById("totalProjects");
+
+const favoriteProjects=document.getElementById("favoriteProjects");
+
+const activeProjects=document.getElementById("activeProjects");
+
+let currentUser=null;
+
+let allProjects=[];
+// ======================================
+// Modal
+// ======================================
+
+newProjectBtn.onclick=()=>{
+
+modal.classList.remove("hidden");
 
 }
 
-onAuthStateChanged(auth, async(user)=>{
+cancelProject.onclick=()=>{
 
-    if(!user){
+modal.classList.add("hidden");
 
-        window.location.href="/";
-        return;
+}
 
-    }
+window.onclick=(e)=>{
 
-    const snap=await getDocs(
+if(e.target===modal){
 
-        query(
+modal.classList.add("hidden");
 
-            collection(db,"users",user.uid,"chats"),
+}
 
-            orderBy("updatedAt","desc")
+}
+// ======================================
+// Authentication
+// ======================================
 
-        )
+onAuthStateChanged(auth,(user)=>{
 
-    );
+if(!user){
 
-    projects=[];
+location.href="index.html";
 
-    snap.forEach(d=>{
+return;
 
-        projects.push({
+}
 
-            id:d.id,
-            ...d.data()
+currentUser=user;
 
-        });
+loadProjects();
 
-    });
+});
+// ======================================
+// Create Project
+// ======================================
 
-    render(projects);
+createProject.onclick=async()=>{
+
+const name=projectName.value.trim();
+
+if(!name){
+
+alert("Enter Business Name");
+
+return;
+
+}
+
+await addDoc(
+
+collection(db,"projects"),
+
+{
+
+uid: currentUser.uid,
+
+businessName: name,
+
+slug: name.toLowerCase().replace(/\s+/g, "-"),
+
+category: projectCategory.value,
+
+description: projectDescription.value,
+
+websiteCreated: false,
+
+logoCreated: false,
+
+crmCreated: false,
+
+ivrCreated: false,
+
+favorite: false,
+
+status: "active",
+
+createdAt: serverTimestamp()
+
+}
+
+);
+
+projectName.value="";
+
+projectDescription.value="";
+
+modal.classList.add("hidden");
+
+};
+// ======================================
+// Load Projects
+// ======================================
+
+function loadProjects(){
+
+const q=query(
+
+collection(db,"projects"),
+
+where("uid","==",currentUser.uid),
+
+orderBy("createdAt","desc")
+
+);
+
+onSnapshot(q,(snapshot)=>{
+
+allProjects=[];
+
+snapshot.forEach(docSnap=>{
+
+allProjects.push({
+
+id:docSnap.id,
+
+...docSnap.data()
 
 });
 
-function render(data){
+});
 
-    list.innerHTML="";
+renderProjects(allProjects);
 
-    if(data.length===0){
+});
 
-        list.innerHTML=`
+}
+// ======================================
+// Render Projects
+// ======================================
 
-        <div class="emptyProjects">
+function renderProjects(projects){
 
-            🚀 No Projects Found
+projectList.innerHTML="";
 
-        </div>
+if(projects.length===0){
 
-        `;
+projectList.innerHTML=`
 
-        return;
+<div class="emptyProjects">
 
-    }
+<h2>No Projects Yet</h2>
 
-    data.forEach(chat=>{
+<p>Create your first AI business.</p>
 
-        const date = chat.updatedAt
-        ? chat.updatedAt.toDate().toLocaleString()
-        : "Just now";
+</div>
 
-        list.innerHTML += `
+`;
 
-        <div class="projectCard">
+totalProjects.textContent=0;
 
-            <div class="projectLeft">
+favoriteProjects.textContent=0;
 
-                <div class="projectIcon">
+activeProjects.textContent=0;
 
-                    🚀
-
-                </div>
-
-                <div class="projectInfo">
-
-                    <h2>${chat.title}</h2>
-
-                    <p>${date}</p>
-
-                    <div class="actions">
-
-                        <button
-                        class="openBtn"
-                        data-id="${chat.id}">
-
-                            Open
-
-                        </button>
-
-                        <button
-                        class="renameBtn"
-                        data-id="${chat.id}"
-                        data-title="${chat.title}">
-
-                            Rename
-
-                        </button>
-
-                        <button
-                        class="deleteBtn"
-                        data-id="${chat.id}">
-
-                            Delete
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        `;
-
-    });
-
-    attachEvents();
+return;
 
 }
 
-function attachEvents(){
+let favCount=0;
 
-    document.querySelectorAll(".openBtn").forEach(btn=>{
+projects.forEach(project=>{
 
-        btn.onclick=(e)=>{
+if(project.favorite) favCount++;
 
-            e.stopPropagation();
+projectList.innerHTML+=`
 
-            window.location.href=
-            `chat.html?chat=${btn.dataset.id}`;
+<div class="projectCard">
 
-        };
+<div class="projectTop">
 
-    });
+<h2>${project.businessName}</h2>
 
-    document.querySelectorAll(".renameBtn").forEach(btn=>{
+<span
 
-        btn.onclick=async(e)=>{
+class="favorite"
 
-            e.stopPropagation();
+data-id="${project.id}">
 
-            const title=prompt(
+${project.favorite?"⭐":"☆"}
 
-                "Rename Project",
+</span>
 
-                btn.dataset.title
+</div>
 
-            );
+<div class="category">
 
-            if(!title) return;
+${project.category}
 
-            await updateDoc(
+</div>
 
-                doc(
+<p class="projectDescription">
 
-                    db,
+${project.description}
 
-                    "users",
+</p>
 
-                    auth.currentUser.uid,
+<div class="projectBottom">
 
-                    "chats",
+<button
 
-                    btn.dataset.id
+class="openProject"
 
-                ),
+data-id="${project.id}">
 
-                {
+Open
 
-                    title:title
+</button>
 
-                }
+<button
 
-            );
+class="deleteProject"
 
-            location.reload();
+data-id="${project.id}">
 
-        };
+Delete
 
-    });
+</button>
 
-    document.querySelectorAll(".deleteBtn").forEach(btn=>{
+</div>
 
-        btn.onclick=async(e)=>{
+</div>
 
-            e.stopPropagation();
+`;
 
-            if(!confirm("Delete this project?"))
+});
 
-            return;
+totalProjects.textContent=projects.length;
 
-            await deleteDoc(
+favoriteProjects.textContent=favCount;
 
-                doc(
+activeProjects.textContent=projects.length;
 
-                    db,
-
-                    "users",
-
-                    auth.currentUser.uid,
-
-                    "chats",
-
-                    btn.dataset.id
-
-                )
-
-            );
-
-            location.reload();
-
-        };
-
-    });
-
-}
-
-if(search){
-
-    search.addEventListener("input",()=>{
-
-        const value=search.value.toLowerCase();
-
-        render(
-
-            projects.filter(project=>
-
-                (project.title||"")
-
-                .toLowerCase()
-
-                .includes(value)
-
-            )
-
-        );
-
-    });
+attachProjectEvents();
 
 }

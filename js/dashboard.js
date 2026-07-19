@@ -6,22 +6,39 @@
 if (window.lucide) {
     lucide.createIcons();
 }
+// =========================
+// Top Navigation
+// =========================
 
-// -------------------------
-// Navigation
-// -------------------------
+const pageRoutes = {
 
-document.querySelectorAll(".navItem").forEach(item => {
+"Dashboard":"dashboard.html",
 
-    item.addEventListener("click", () => {
+"CRM":"crm.html",
 
-        document
-            .querySelectorAll(".navItem")
-            .forEach(btn => btn.classList.remove("active"));
+"AI IVR":"ivr.html",
 
-        item.classList.add("active");
+"AI Studio":"website.html",
 
-    });
+"Projects":"projects.html",
+
+"Analytics":"analytics.html"
+
+};
+
+document.querySelectorAll(".navItem").forEach(item=>{
+
+item.addEventListener("click",()=>{
+
+const text=item.querySelector("span").innerText.trim();
+
+if(pageRoutes[text]){
+
+window.location.href=pageRoutes[text];
+
+}
+
+});
 
 });
 
@@ -282,6 +299,16 @@ window.location.href="startup.html";
 
 document.querySelector(".secondary")?.addEventListener("click",()=>{
 
-window.location.href="startup.html";
+window.location.href="website.html";
+
+});
+document.getElementById("notificationBtn")?.addEventListener("click",()=>{
+
+window.location.href="notifications.html";
+
+});
+document.querySelector(".avatar")?.addEventListener("click",()=>{
+
+window.location.href="profile.html";
 
 });

@@ -4,46 +4,244 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>LaunchMate Projects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="./css/style.css">
-<link rel="stylesheet" href="./css/dashboard.css">
-<link rel="stylesheet" href="./css/projects.css">
+<title>LaunchMate AI | Projects</title>
+
+<link rel="stylesheet" href="css/projects.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
 
 </head>
 
 <body>
-<div class="page">
 
-<div class="topBarProjects">
+<div class="container">
 
-<h1>📂 Projects</h1>
+    <!-- Sidebar -->
 
-<div class="topActions">
+    <aside class="sidebar">
 
-<input
-id="searchProject"
-class="searchInput"
-placeholder="🔍 Search your startups..."
->
+        <div class="logo">
 
-<button id="backBtn" class="backBtn">
+            🚀 LaunchMate AI
 
-← Dashboard
+        </div>
 
-</button>
+        <nav>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+            <a class="active" href="projects.html">
+
+                <i class="fa-solid fa-folder"></i>
+
+                Projects
+
+            </a>
+
+            <a href="crm.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                CRM
+
+            </a>
+
+            <a href="ivr.html">
+
+                <i class="fa-solid fa-phone-volume"></i>
+
+                AI IVR
+
+            </a>
+
+            <a href="website.html">
+
+                <i class="fa-solid fa-globe"></i>
+
+                Website
+
+            </a>
+
+            <a href="analytics.html">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Analytics
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>Projects</h1>
+
+                <p>Manage all your AI businesses in one place.</p>
+
+            </div>
+
+            <button id="newProjectBtn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                New Project
+
+            </button>
+
+        </header>
+
+        <!-- Search -->
+
+        <section class="searchBar">
+
+            <input
+
+                id="searchProject"
+
+                type="text"
+
+                placeholder="Search Projects...">
+
+        </section>
+
+        <!-- Stats -->
+
+        <section class="stats">
+
+            <div class="statCard">
+
+                <h2 id="totalProjects">0</h2>
+
+                <p>Total Projects</p>
+
+            </div>
+
+            <div class="statCard">
+
+                <h2 id="favoriteProjects">0</h2>
+
+                <p>Favorites</p>
+
+            </div>
+
+            <div class="statCard">
+
+                <h2 id="activeProjects">0</h2>
+
+                <p>Active</p>
+
+            </div>
+
+        </section>
+
+        <!-- Project List -->
+
+        <section>
+
+            <div id="projectList" class="projectGrid">
+
+                <!-- JS will generate project cards -->
+
+            </div>
+
+        </section>
+
+    </main>
 
 </div>
 
+<!-- ========================= -->
+
+<!-- Create Project Modal -->
+
+<!-- ========================= -->
+
+<div id="projectModal" class="modal hidden">
+
+    <div class="modalBox">
+
+        <h2>Create New Project</h2>
+
+        <input
+
+            id="projectName"
+
+            placeholder="Business Name">
+
+        <select id="projectCategory">
+
+            <option>Restaurant</option>
+
+            <option>Hospital</option>
+
+            <option>Education</option>
+
+            <option>E-Commerce</option>
+
+            <option>Software Company</option>
+
+            <option>Salon</option>
+
+            <option>Hotel</option>
+
+            <option>Real Estate</option>
+
+            <option>Other</option>
+
+        </select>
+
+        <textarea
+
+            id="projectDescription"
+
+            placeholder="Business Description"></textarea>
+
+        <div class="modalButtons">
+
+            <button id="cancelProject">
+
+                Cancel
+
+            </button>
+
+            <button id="createProject">
+
+                Create Project
+
+            </button>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div id="projectList"></div>
-
-</div>
-
-<script type="module" src="./js/projects.js"></script>
+<script type="module" src="js/projects.js"></script>
 
 </body>
 

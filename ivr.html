@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>LaunchMate AI Voice Agent</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="./css/ivr.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+<div class="blur one"></div>
+<div class="blur two"></div>
+
+<header>
+
+<div class="left">
+
+<div class="logo">
+
+LM
+
+</div>
+
+<div>
+
+<h2>
+
+AI Voice Agent
+
+</h2>
+
+<p>
+
+Intelligent Business Receptionist
+
+</p>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="status">
+
+<span class="dot"></span>
+
+Online
+
+</div>
+
+<img
+
+id="userPhoto"
+
+class="avatar"
+
+src="https://ui-avatars.com/api/?name=User">
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<h1>
+
+AI Voice Receptionist
+
+</h1>
+
+<p>
+
+Configure your business assistant that answers calls and customer questions.
+
+</p>
+
+</section>
+
+<section class="dashboard">
+    <div class="glass">
+
+<h2>
+
+Business Profile
+
+</h2>
+
+<input
+id="businessName"
+placeholder="Business Name">
+
+<select id="businessCategory">
+
+<option>Restaurant</option>
+
+<option>Hospital</option>
+
+<option>Salon</option>
+
+<option>Hotel</option>
+
+<option>E-Commerce</option>
+
+<option>Education</option>
+
+<option>Software Company</option>
+
+<option>Real Estate</option>
+
+<option>Other</option>
+
+</select>
+
+<textarea
+id="businessDescription"
+placeholder="Describe your business..."></textarea>
+
+<input
+id="businessWebsite"
+placeholder="Website URL">
+
+<input
+id="businessEmail"
+placeholder="Business Email">
+
+<input
+id="businessPhone"
+placeholder="Business Phone">
+
+<select id="language">
+
+<option>English</option>
+
+<option>Hindi</option>
+
+<option>Telugu</option>
+
+</select>
+
+<select id="voice">
+
+<option>Emma</option>
+
+<option>Sophia</option>
+
+<option>James</option>
+
+<option>Alex</option>
+
+</select>
+
+<button id="saveSettings">
+
+Save Business Profile
+
+</button>
+
+</div>
+
+<div class="glass">
+
+<h2>
+
+AI Knowledge Base
+
+</h2>
+
+<textarea
+id="services"
+placeholder="Services"></textarea>
+
+<textarea
+id="pricing"
+placeholder="Pricing"></textarea>
+
+<textarea
+id="faq"
+placeholder="Frequently Asked Questions"></textarea>
+
+<textarea
+id="address"
+placeholder="Business Address"></textarea>
+
+<textarea
+id="policies"
+placeholder="Business Policies"></textarea>
+
+<textarea
+id="extraInfo"
+placeholder="Extra Instructions for AI"></textarea>
+
+<button id="saveKnowledge">
+
+Save Knowledge Base
+
+</button>
+
+</div>
+
+</section>
+<section class="stats">
+
+<div class="glass stat">
+
+<h3>
+
+Today's Calls
+
+</h3>
+
+<h1 id="todayCalls">
+
+0
+
+</h1>
+
+</div>
+
+<div class="glass stat">
+
+<h3>
+
+Answered
+
+</h3>
+
+<h1 id="answeredCalls">
+
+0
+
+</h1>
+
+</div>
+
+<div class="glass stat">
+
+<h3>
+
+Missed
+
+</h3>
+
+<h1 id="missedCalls">
+
+0
+
+</h1>
+
+</div>
+
+<div class="glass stat">
+
+<h3>
+
+Avg Duration
+
+</h3>
+
+<h1 id="avgDuration">
+
+0m
+
+</h1>
+
+</div>
+
+</section>
+
+<section class="glass">
+
+<h2>
+
+AI Receptionist Test Console
+
+</h2>
+
+<div id="chatArea">
+
+<div class="bot">
+
+👋 Hello! Ask me about the business.
+
+</div>
+
+</div>
+
+<div class="chatInput">
+
+<input
+
+<input
+
+id="userQuestion"
+
+placeholder="Example: What services do you provide?">
+
+<button id="askAI">
+
+Ask AI
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div>
+
+© LaunchMate AI
+
+</div>
+
+<div>
+
+AI Voice Agent
+
+</div>
+
+</footer>
+
+<script>
+
+lucide.createIcons();
+
+</script>
+
+<script type="module" src="./js/ivr.js"></script>
+
+</body>
+
+</html>
