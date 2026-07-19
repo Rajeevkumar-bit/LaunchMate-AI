@@ -13,6 +13,7 @@
     </head>
 
     <body>
+        <div id="mouseGlow"></div>
         <div id="loader">
 
     <div class="loaderLogo">
@@ -37,16 +38,19 @@
         <div class="bgGlow glow1"></div>
     <div class="bgGlow glow2"></div>
     <div class="bgGlow glow3"></div>
-
+        
     <div class="gridOverlay"></div>
+    <div id="particles"></div>
 
     <nav class="navbar">
 
         <div class="navLogo">
 
-            🚀 <span>LaunchMate AI</span>
+<img src="images/logo.svg" class="logoIcon">
 
-        </div>
+<span>LaunchMate AI</span>
+
+</div>
 
         <div class="navLinks">
 
@@ -139,24 +143,30 @@ Start Free
     <div class="heroLeft">
 
     <div class="heroBadge">
-    ✨ AI Powered Startup Builder
-    </div>
+
+🚀 Trusted by Future Founders • AI Powered Workspace
+
+</div>
 
     <h1>
 
-    Build Your Startup
+Launch Your Next
 
-    <span>10× Faster</span>
+<span>AI Business</span>
 
-    with AI
+Without Hiring
 
-    </h1>
+A Team
+
+</h1>
 
     <p>
 
-    Generate your startup idea, branding, logo, website,
+    Turn one simple idea into a complete AI-powered business.
 
-    marketing strategy and launch everything from one place.
+Generate your startup, website, branding, CRM, AI receptionist,
+
+marketing and more from a single intelligent workspace.
 
     </p>
 
@@ -164,13 +174,13 @@ Start Free
 
     <button id="startBtn" class="primaryBtn">
 
-    🚀 Start Building
+    🚀 Build My Startup
 
     </button>
 
     <button id="watchDemo" class="secondaryBtn">
 
-    ▶ Watch Demo
+    ✨ Explore Features
 
     </button>
 
@@ -179,96 +189,111 @@ Start Free
     </div>
 
     <div class="heroRight">
-
+    
     <div class="aiPanel">
 
     <div class="panelHeader">
 
-    <div class="panelDots">
+        <div class="panelDots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
 
-    <span></span>
-
-    <span></span>
-
-    <span></span>
-
-    </div>
-
-    LaunchMate AI
+        LaunchMate AI Workspace
 
     </div>
 
-    <div class="statusItem">
+    <div class="workspaceStatus">
 
-    <span>🤖 AI Agent</span>
+        <div class="workspaceRow">
+            <span>💡 Startup</span>
+            <strong>EcoCoffee AI</strong>
+        </div>
 
-    <div class="progress">
+        <div class="workspaceRow">
+            <span>🎨 Brand Identity</span>
+            <strong>Completed ✔</strong>
+        </div>
 
-    <div class="bar bar1"></div>
+        <div class="workspaceRow">
+            <span>🌐 Website</span>
 
-    </div>
+            <div class="progress">
+                <div class="bar bar1"></div>
+            </div>
+        </div>
 
-    </div>
+        <div class="workspaceRow">
+            <span>📈 Marketing</span>
 
-    <div class="statusItem">
+            <div class="progress">
+                <div class="bar bar2"></div>
+            </div>
+        </div>
 
-    <span>🌐 Website Generation</span>
+        <div class="workspaceRow">
+            <span>🤖 CRM</span>
+            <strong>Ready</strong>
+        </div>
 
-    <div class="progress">
-
-    <div class="bar bar2"></div>
-
-    </div>
-
-    </div>
-
-    <div class="statusItem">
-
-    <span>🎨 Logo Design</span>
-
-    <div class="progress">
-
-    <div class="bar bar3"></div>
-
-    </div>
-
-    </div>
-
-    <div class="statusItem">
-
-    <span>📈 Marketing Strategy</span>
-
-    <div class="progress">
-
-    <div class="bar bar4"></div>
+        <div class="workspaceRow">
+            <span>☎ AI Receptionist</span>
+            <strong>Training...</strong>
+        </div>
 
     </div>
 
-    </div>
+    <div class="launchTimer">
 
-    <div class="activity">
+        <h3>Estimated Launch</h3>
 
-    <h3>
+        <h1 id="launchTime">00:37</h1>
 
-    Recent AI Activity
-
-    </h3>
-
-    <p>✅ Startup Name Created</p>
-
-    <p>✅ Logo Generated</p>
-
-    <p>✅ Domain Available</p>
-
-    <p>⏳ Building Website...</p>
+        <p>AI is assembling your business...</p>
 
     </div>
 
-    </div>
+</div>
 
     </div>
 
     </section>
+    <section class="statsSection">
+
+    <div class="statGlass">
+
+        <h1 id="usersCounter">0</h1>
+
+        <p>Businesses Generated</p>
+
+    </div>
+
+    <div class="statGlass">
+
+        <h1 id="websiteCounter">0</h1>
+
+        <p>AI Websites Created</p>
+
+    </div>
+
+    <div class="statGlass">
+
+        <h1>99%</h1>
+
+        <p>AI Automation</p>
+
+    </div>
+
+    <div class="statGlass">
+
+        <h1>24/7</h1>
+
+        <p>AI Support</p>
+
+    </div>
+
+</section>
     <section class="liveDemo">
 
     <div class="demoLeft">
@@ -310,28 +335,57 @@ Start Free
     </div>
 
     <div class="demoRight">
-
-    <div class="terminal">
+<div class="terminal">
 
     <div class="terminalTop">
 
-    <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
 
-    <span></span>
-
-    <span></span>
-
-    AI Engine
+        AI Business Engine
 
     </div>
 
-    <div id="terminalOutput">
+    <div class="chatDemo" id="chatDemo">
 
-    <p>🤖 Initializing AI...</p>
+        <div class="aiBubble userBubble">
+            👤 Build an AI Coffee Subscription Startup
+        </div>
+
+        <div class="aiBubble">
+            🤖 Understanding your idea...
+        </div>
+
+        <div class="aiBubble">
+            💡 Startup Name:
+            <strong>BrewFlow AI</strong>
+        </div>
+
+        <div class="aiBubble">
+            🌐 Checking Domain...
+            <span class="success">Available ✔</span>
+        </div>
+
+        <div class="aiBubble">
+            🎨 Creating Logo...
+            <span class="success">Completed ✔</span>
+        </div>
+
+        <div class="aiBubble">
+            📄 Business Plan...
+            <span class="success">Generated ✔</span>
+        </div>
+
+        <div class="aiBubble">
+            🌍 Website...
+            <span class="typing">Generating...</span>
+        </div>
 
     </div>
 
-    </div>
+</div>  
+
 
     </div>
 
@@ -550,6 +604,27 @@ No. Everything is generated with AI.
 </div>
 
 </div>
+
+</section>
+<section class="finalCTA">
+
+    <h2>
+
+        Ready To Build Your Startup?
+
+    </h2>
+
+    <p>
+
+        Join thousands of future founders using AI to launch faster.
+
+    </p>
+
+    <button id="finalStartBtn" class="primaryBtn">
+
+        🚀 Start Building Free
+
+    </button>
 
 </section>
 <footer class="footer">

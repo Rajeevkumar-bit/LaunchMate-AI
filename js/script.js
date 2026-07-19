@@ -315,3 +315,155 @@ btn.querySelector("span").innerHTML="−";
 };
 
 });
+const timer = document.getElementById("launchTime");
+
+if(timer){
+
+let sec = 37;
+
+setInterval(()=>{
+
+if(sec>0){
+
+sec--;
+
+}
+
+const m = String(Math.floor(sec/60)).padStart(2,"0");
+
+const s = String(sec%60).padStart(2,"0");
+
+timer.textContent=`${m}:${s}`;
+
+},1000);
+
+}
+function animateCounter(id,end){
+
+const el=document.getElementById(id);
+
+if(!el) return;
+
+let start=0;
+
+const timer=setInterval(()=>{
+
+start+=Math.ceil(end/60);
+
+if(start>=end){
+
+start=end;
+
+clearInterval(timer);
+
+}
+
+el.innerHTML=start.toLocaleString()+"+";
+
+},20);
+
+}
+
+animateCounter("usersCounter",1248);
+
+animateCounter("websiteCounter",638);
+const chatDemo = document.getElementById("chatDemo");
+
+if(chatDemo){
+
+const messages=[
+
+"🤖 Creating AI Marketing Strategy...",
+
+"📈 Audience Research Completed ✔",
+
+"📱 Social Media Campaign Ready ✔",
+
+"🤖 AI Receptionist Training ✔",
+
+"💼 CRM Workspace Created ✔",
+
+"🎉 Your Startup Is Ready To Launch!"
+
+];
+
+let i=0;
+
+setInterval(()=>{
+
+if(i>=messages.length) return;
+
+const div=document.createElement("div");
+
+div.className="aiBubble";
+
+div.innerHTML=messages[i];
+
+chatDemo.appendChild(div);
+
+chatDemo.scrollTop=chatDemo.scrollHeight;
+
+i++;
+
+},1800);
+
+}
+const glow=document.getElementById("mouseGlow");
+
+document.addEventListener("mousemove",(e)=>{
+
+if(!glow) return;
+
+glow.style.left=e.clientX+"px";
+
+glow.style.top=e.clientY+"px";
+
+});
+const particleContainer=document.getElementById("particles");
+
+if(particleContainer){
+
+for(let i=0;i<45;i++){
+
+const p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=(8+Math.random()*10)+"s";
+
+p.style.animationDelay=Math.random()*5+"s";
+
+particleContainer.appendChild(p);
+
+}
+
+}
+const reveals=document.querySelectorAll(
+
+".hero,.statsSection,.liveDemo,.pipeline,.whyLaunchMate,.faq,.finalCTA"
+
+);
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("active");
+
+}
+
+});
+
+},{threshold:.15});
+
+reveals.forEach(section=>{
+
+section.classList.add("reveal");
+
+observer.observe(section);
+
+});
